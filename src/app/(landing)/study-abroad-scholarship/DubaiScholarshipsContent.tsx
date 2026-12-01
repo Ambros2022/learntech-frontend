@@ -3,6 +3,7 @@
 import React from 'react'
 import { PROGRAMMES } from './DubaiScholarshipsData'
 import DubaiScholarshipsBehaviorsClient from './DubaiScholarshipsBehaviorsClient'
+import DubaiScholarshipsContactFormClient from './DubaiScholarshipsContactFormClient'
 
 const INITIAL_COURSES = PROGRAMMES.filter(p => p.college === 's')
 
@@ -601,68 +602,7 @@ export default function DubaiScholarshipsContent() {
                         <p>Scholarship slots are limited for each intake. Share your details, and a counsellor will get
                             in touch with you shortly.</p>
                     </div>
-                    <form id="contact-form" className="contact-form" noValidate>
-                        <div className="form-field">
-                            <label htmlFor="cf-name">Full name <span className="req">*</span></label>
-                            <input id="cf-name" type="text" name="name" placeholder="Enter your full name" required
-                                autoComplete="name" />
-                        </div>
-                        <div className="form-field">
-                            <label htmlFor="cf-email">Email address <span className="req">*</span></label>
-                            <input id="cf-email" type="email" name="email" placeholder="you@example.com" required
-                                autoComplete="email" />
-                        </div>
-                        <div className="form-field">
-                            <label htmlFor="cf-phone">Mobile number <span className="req">*</span></label>
-                            <input id="cf-phone" type="tel" name="phone" placeholder="Mobile number" required
-                                autoComplete="tel" />
-                        </div>
-                        <div className="form-field">
-                            <label htmlFor="cf-level">City</label>
-                            <input id="cf-level" type="text" name="level" placeholder="Enter your city"
-                                autoComplete="address-level2" />
-                        </div>
-                        <div className="form-field">
-                            <label htmlFor="cf-university">University</label>
-                            <select id="cf-university" name="university">
-                                <option>Symbiosis International University Dubai</option>
-                                <option>BITS Pilani Dubai</option>
-                                <option>Not sure, help me choose</option>
-                            </select>
-                        </div>
-                        <div className="form-field">
-                            <label htmlFor="cf-course">Interested course?</label>
-                            <select id="cf-course" name="course">
-                                <option value="">Select Course</option>
-                                <optgroup label="Symbiosis International University Dubai">
-                                    <option value="BBA (General Management)">BBA (General Management)</option>
-                                    <option value="BBA (Hons) in Finance">BBA (Hons) in Finance</option>
-                                    <option value="BBA (Hons) in Marketing">BBA (Hons) in Marketing</option>
-                                    <option value="BBA (Hons) in Logistics and Supply Chain Management">BBA (Hons) in Logistics and Supply Chain Management</option>
-                                    <option value="BBA (Hons) in Human Resource Management">BBA (Hons) in Human Resource Management</option>
-                                    <option value="BBA (Hons) in AI and Business Analytics">BBA (Hons) in AI and Business Analytics</option>
-                                    <option value="BBA Dual Degree with Aston University, UK">BBA Dual Degree with Aston University, UK</option>
-                                    <option value="BCA in AI and ML">BCA in AI and ML</option>
-                                    <option value="BCA in Cloud Computing">BCA in Cloud Computing</option>
-                                    <option value="BCA in Data Science and Data Analytics">BCA in Data Science and Data Analytics</option>
-                                    <option value="BA in Media and Communication (Hons)">BA in Media and Communication (Hons)</option>
-                                    <option value="B.Com (Hons) with ACCA Preparation">B.Com (Hons) with ACCA Preparation</option>
-                                    <option value="B.Sc (Hons) in Psychology">B.Sc (Hons) in Psychology</option>
-                                    <option value="B.Tech in Computer Engineering">B.Tech in Computer Engineering</option>
-                                    <option value="MBA">MBA</option>
-                                </optgroup>
-</select>
-                        </div>
-                        <div className="form-submit">
-                            <button className="b" type="submit">Talk to a counsellor</button>
-                        </div>
-                        <p className="form-note">By submitting you agree to be contacted about admissions and scholarships.
-                        </p>
-                        <div className="form-success">
-                            <b>You're cleared for take-off!</b>
-                            <p>A counsellor will get in touch with you shortly.</p>
-                        </div>
-                    </form>
+                    <DubaiScholarshipsContactFormClient />
                 </div>
             </div>
         </section>
