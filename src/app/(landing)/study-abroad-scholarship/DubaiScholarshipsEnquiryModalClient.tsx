@@ -3,7 +3,9 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import { PROGRAMMES, UNIVERSITIES, SIU_NAME, BITS_NAME } from './DubaiScholarshipsData'
+import { UNIVERSITIES, SIU_NAME, BITS_NAME } from './DubaiScholarshipsData'
+
+const NOT_SURE_OPTION = 'Not sure, help me choose'
 
 interface ModalProps {
   open: boolean
@@ -84,10 +86,6 @@ export default function DubaiScholarshipsEnquiryModalClient({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [open, onClose])
 
-  // Available courses based on selected college
-  const currentCollegeCode = formData.college === BITS_NAME ? 'b' : 's'
-  const availableCourses = PROGRAMMES.filter((p) => p.college === currentCollegeCode)
-
   const validate = () => {
     const nextErrors: Record<string, string> = {}
     if (!formData.name.trim()) nextErrors.name = 'Full name is required'
@@ -129,8 +127,8 @@ export default function DubaiScholarshipsEnquiryModalClient({
         }`
       )
       fd.append('current_url', typeof window !== 'undefined' ? window.location.href : '')
-      fd.append('Source', 'Google Ads')
-      fd.append('SourceCampaign', 'study-abroad-scholarship')
+      fd.append('Source', 'Landing Page')
+      fd.append('SourceCampaign', 'Study Abroad Scholarship')
 
       const res = await fetch(`${API_URI}/api/website/landingpage/enquiry`, {
         method: 'POST',
@@ -264,30 +262,22 @@ export default function DubaiScholarshipsEnquiryModalClient({
                   {c.name}
                 </option>
               ))}
+              <option value={NOT_SURE_OPTION} style={{ color: '#0b1020', backgroundColor: '#ffffff' }}>
+                {NOT_SURE_OPTION}
+              </option>
             </select>
           </div>
 
           <div className="form-field span-2">
             <label htmlFor="pf-course">Course</label>
-            <select
+            <input
               id="pf-course"
+              type="text"
+              placeholder="Enter your interested course"
               value={formData.course}
               style={{ color: '#0b1020', backgroundColor: '#ffffff' }}
               onChange={(e) => setFormData({ ...formData, course: e.target.value })}
-            >
-              <option value="" style={{ color: '#0b1020', backgroundColor: '#ffffff' }}>
-                Select course
-              </option>
-              {availableCourses.map((x) => (
-                <option
-                  key={x.title}
-                  value={x.title}
-                  style={{ color: '#0b1020', backgroundColor: '#ffffff' }}
-                >
-                  {x.title} ({x.level}) - {x.scholarship}
-                </option>
-              ))}
-            </select>
+            />
           </div>
 
           <div className="full">

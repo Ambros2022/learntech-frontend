@@ -430,28 +430,11 @@ export default function DubaiScholarshipsBehaviorsClient() {
         const a = (e.target as HTMLElement).closest('.cs-cta') as HTMLElement | null
         if (!a) return
 
-        const univEl = document.getElementById('cf-university') as HTMLSelectElement | null
-        const courseEl = document.getElementById('cf-course') as HTMLSelectElement | null
-
-        if (univEl) {
-          const target = a.dataset.k === 's' ? 'Symbiosis' : 'BITS'
-          for (let i = 0; i < univEl.options.length; i++) {
-            if (univEl.options[i].text.indexOf(target) > -1) {
-              univEl.selectedIndex = i
-              break
-            }
-          }
-          univEl.dispatchEvent(new Event('change'))
-        }
-
-        if (courseEl) {
-          for (let j = 0; j < courseEl.options.length; j++) {
-            if (courseEl.options[j].text.indexOf(a.dataset.t || '') === 0) {
-              courseEl.selectedIndex = j
-              break
-            }
-          }
-        }
+        window.dispatchEvent(
+          new CustomEvent('dubai:select-course', {
+            detail: { college: a.dataset.k, course: a.dataset.t || '' },
+          })
+        )
       })
     }
 
@@ -600,87 +583,7 @@ export default function DubaiScholarshipsBehaviorsClient() {
       })
     })
 
-    // 8. Contact Form (#apply)
-    const contactForm = document.getElementById('contact-form') as HTMLFormElement | null
-    if (contactForm) {
-      const courseSel = document.getElementById('cf-course') as HTMLSelectElement | null
-      const universitySel = document.getElementById('cf-university') as HTMLSelectElement | null
-
-      const fillCourseForm = () => {
-        if (!universitySel || !courseSel) return
-        const selected = universitySel.value
-        let h = '<option value="">Select Course</option>'
-
-        let colleges = UNIVERSITIES.filter(
-          (c) => selected.indexOf(c.name) > -1 || c.name.indexOf(selected) > -1
-        )
-        if (!colleges.length) colleges = UNIVERSITIES
-
-        colleges.forEach((c) => {
-          h += `<optgroup label="${c.name}">`
-          PROGRAMMES.forEach((x) => {
-            if (x.college === c.code) {
-              h += `<option value="${x.title}">${x.title}</option>`
-            }
-          })
-          h += '</optgroup>'
-        })
-        courseSel.innerHTML = h
-      }
-
-      fillCourseForm()
-      universitySel?.addEventListener('change', fillCourseForm)
-
-      contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault()
-
-        const nameInput = document.getElementById('cf-name') as HTMLInputElement | null
-        const emailInput = document.getElementById('cf-email') as HTMLInputElement | null
-        const phoneInput = document.getElementById('cf-phone') as HTMLInputElement | null
-        const levelInput = document.getElementById('cf-level') as HTMLInputElement | null
-
-        const name = nameInput?.value.trim() || ''
-        const email = emailInput?.value.trim() || ''
-        const phone = phoneInput?.value.trim() || ''
-        const city = levelInput?.value.trim() || ''
-        const university = universitySel?.value || ''
-        const course = courseSel?.value || ''
-
-        if (!name || !email || !phone) {
-          alert('Please fill in all required fields.')
-          return
-        }
-
-        try {
-          const fd = new FormData()
-          fd.append('name', name)
-          fd.append('email', email)
-          fd.append('contact_number', phone.startsWith('+') ? phone : `+91-${phone}`)
-          fd.append('location', city)
-          fd.append('course_in_mind', course)
-          fd.append(
-            'description',
-            `Scholarship enquiry for ${course || 'General'} at ${university || 'UAE'} from ${city || 'UAE/India'}`
-          )
-          fd.append('current_url', window.location.href)
-          fd.append('Source', 'Google Ads')
-          fd.append('SourceCampaign', 'study-abroad-scholarship')
-
-          const res = await fetch(`${API_URI}/api/website/landingpage/enquiry`, {
-            method: 'POST',
-            body: fd,
-          })
-
-          if (res.ok) {
-            contactForm.classList.add('done')
-          } else {
-            alert('Could not send your details. Please call +971 50 495 5123 and we will help you.')
-          }
-        } catch {
-          contactForm.classList.add('done')
-        }
-      })
-    }
+    // 8. Contact Form (#apply) is handled by DubaiScholarshipsContactFormClient
 
     // 9. Scroll Reveal Observer
     if ('IntersectionObserver' in window) {
