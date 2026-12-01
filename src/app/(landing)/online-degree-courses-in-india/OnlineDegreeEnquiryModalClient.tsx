@@ -147,7 +147,7 @@ export default function OnlineDegreeEnquiryModalClient({ open, initialCourse = '
         fd.append('course_in_mind', formData.course)
         fd.append('description', `Enquiry for ${formData.course} from state ${formData.state}`)
         fd.append('current_url', typeof window !== 'undefined' ? window.location.href : '')
-        fd.append('Source', 'Google Ads')
+        fd.append('Source', 'Landing Page')
         fd.append('SourceCampaign', 'Online Degree Courses in India')
 
         const res = await fetch(`${API_URI}/api/website/landingpage/enquiry`, {

@@ -22,6 +22,7 @@ export default function StudyInDubaiEnquiryModalClient({ open, initialCourse = '
     name: '',
     phone: '',
     email: '',
+    college: '',
     course: '',
     state: '',
   })
@@ -33,11 +34,17 @@ export default function StudyInDubaiEnquiryModalClient({ open, initialCourse = '
   // Format course option values nicely
   const getCourseValue = (c: typeof COURSES[number]) => `${COLLEGES[c.c].short} – ${c.name}`
 
-  // Group courses by college
-  const symCourses = COURSES.filter((c) => c.c === 'sym')
-  const bitsCourses = COURSES.filter((c) => c.c === 'bits')
+  const selectedCollegeKey: 'sym' | 'bits' | null =
+    formData.college === COLLEGES.sym.fullName
+      ? 'sym'
+      : formData.college === COLLEGES.bits.fullName
+        ? 'bits'
+        : null
 
-  // Set initial course if provided
+  // Filter courses based on selected college
+  const filteredCourses = selectedCollegeKey ? COURSES.filter((c) => c.c === selectedCollegeKey) : []
+
+  // Set initial college & course if provided
   useEffect(() => {
     if (!open) return
     setIsDone(false)
@@ -52,10 +59,20 @@ export default function StudyInDubaiEnquiryModalClient({ open, initialCourse = '
           initialCourse.toLowerCase().includes(c.name.toLowerCase())
       )
       if (match) {
-        setFormData((prev) => ({ ...prev, course: getCourseValue(match) }))
+        setFormData((prev) => ({
+          ...prev,
+          college: COLLEGES[match.c].fullName,
+          course: getCourseValue(match),
+        }))
+      } else if (initialCourse.toLowerCase().includes('bits')) {
+        setFormData((prev) => ({ ...prev, college: COLLEGES.bits.fullName, course: '' }))
+      } else if (initialCourse.toLowerCase().includes('symbiosis')) {
+        setFormData((prev) => ({ ...prev, college: COLLEGES.sym.fullName, course: '' }))
       } else {
-        setFormData((prev) => ({ ...prev, course: initialCourse }))
+        setFormData((prev) => ({ ...prev, college: '', course: initialCourse }))
       }
+    } else {
+      setFormData((prev) => ({ ...prev, college: '', course: '' }))
     }
   }, [open, initialCourse])
 
@@ -92,6 +109,12 @@ export default function StudyInDubaiEnquiryModalClient({ open, initialCourse = '
     if (name === 'phone') {
       const clean = value.replace(/\D/g, '').slice(0, 10)
       setFormData((prev) => ({ ...prev, phone: clean }))
+    } else if (name === 'college') {
+      setFormData((prev) => ({ ...prev, college: value, course: '' }))
+      if (errors.college || errors.course) {
+        setErrors((prev) => ({ ...prev, college: '', course: '' }))
+      }
+      return
     } else {
       setFormData((prev) => ({ ...prev, [name]: value }))
     }
@@ -110,6 +133,9 @@ export default function StudyInDubaiEnquiryModalClient({ open, initialCourse = '
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       errs.email = 'Enter a valid email address.'
+    }
+    if (!formData.college) {
+      errs.college = 'Please select a college.'
     }
     if (!formData.course) {
       errs.course = 'Please select a course.'
@@ -135,10 +161,10 @@ export default function StudyInDubaiEnquiryModalClient({ open, initialCourse = '
       fd.append('contact_number', `+91-${formData.phone}`)
       fd.append('location', formData.state)
       fd.append('course_in_mind', formData.course)
-      fd.append('description', `Enquiry for ${formData.course} from state ${formData.state} - Study in Dubai`)
+      fd.append('description', `Enquiry for ${formData.course} at ${formData.college} from state ${formData.state} - Study in Dubai`)
       fd.append('current_url', typeof window !== 'undefined' ? window.location.href : '')
-      fd.append('Source', 'Google Ads')
-      fd.append('SourceCampaign', 'study-in-dubai')
+      fd.append('Source', 'Landing Page')
+      fd.append('SourceCampaign', 'Study in Dubai')
 
       const res = await fetch(`${API_URI}/api/website/landingpage/enquiry`, {
         method: 'POST',
@@ -285,6 +311,29 @@ export default function StudyInDubaiEnquiryModalClient({ open, initialCourse = '
             </div>
 
             <div className="lm__f">
+              <label htmlFor="lmCollege">
+                Interested College <i>*</i>
+              </label>
+              <select
+                id="lmCollege"
+                name="college"
+                required
+                value={formData.college}
+                onChange={handleChange}
+                onFocus={() => setFocusedField('college')}
+                onBlur={() => setFocusedField(null)}
+                className={isFieldActive('college') ? 'is-typing has-value' : ''}
+                style={isFieldActive('college') ? { backgroundColor: '#ffffff' } : undefined}
+                aria-invalid={!!errors.college}
+              >
+                <option value="">Select a college</option>
+                <option value={COLLEGES.sym.fullName}>{COLLEGES.sym.fullName}</option>
+                <option value={COLLEGES.bits.fullName}>{COLLEGES.bits.fullName}</option>
+              </select>
+              {errors.college && <span className="lm__err">{errors.college}</span>}
+            </div>
+
+            <div className="lm__f">
               <label htmlFor="lmCourse">
                 Course <i>*</i>
               </label>
@@ -292,35 +341,27 @@ export default function StudyInDubaiEnquiryModalClient({ open, initialCourse = '
                 id="lmCourse"
                 name="course"
                 required
+                disabled={!selectedCollegeKey}
                 value={formData.course}
                 onChange={handleChange}
                 onFocus={() => setFocusedField('course')}
                 onBlur={() => setFocusedField(null)}
                 className={isFieldActive('course') ? 'is-typing has-value' : ''}
-                style={isFieldActive('course') ? { backgroundColor: '#ffffff' } : undefined}
+                style={{
+                  ...(isFieldActive('course') ? { backgroundColor: '#ffffff' } : {}),
+                  ...(!selectedCollegeKey ? { opacity: 0.65, cursor: 'not-allowed' } : {}),
+                }}
                 aria-invalid={!!errors.course}
               >
-                <option value="">Select a course</option>
-                <optgroup label="Symbiosis Dubai">
-                  {symCourses.map((c) => {
-                    const val = getCourseValue(c)
-                    return (
-                      <option key={c.id} value={val}>
-                        {c.name}
-                      </option>
-                    )
-                  })}
-                </optgroup>
-                <optgroup label="BITS Pilani Dubai">
-                  {bitsCourses.map((c) => {
-                    const val = getCourseValue(c)
-                    return (
-                      <option key={c.id} value={val}>
-                        {c.name}
-                      </option>
-                    )
-                  })}
-                </optgroup>
+                <option value="">{selectedCollegeKey ? 'Select a course' : 'Select a college first'}</option>
+                {filteredCourses.map((c) => {
+                  const val = getCourseValue(c)
+                  return (
+                    <option key={c.id} value={val}>
+                      {c.name}
+                    </option>
+                  )
+                })}
               </select>
               {errors.course && <span className="lm__err">{errors.course}</span>}
             </div>
