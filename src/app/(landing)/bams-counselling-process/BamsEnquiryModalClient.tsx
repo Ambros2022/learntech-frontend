@@ -107,7 +107,7 @@ export default function BamsEnquiryModalClient({ open, onClose }: Props) {
 
         <div className={styles.headingPopup}>
           <h4 className={`text-center ${styles.popUp}`}>
-           Fill Out the Form to Get Assistance in Securing Your BAMS Seat for A.Y. 2026-27
+           Fill Out the Form to Get Assistance in Securing Your BAMS Seat for A.Y. 2027-28
           </h4>
         </div>
 

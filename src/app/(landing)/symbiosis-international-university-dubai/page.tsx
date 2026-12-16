@@ -179,7 +179,7 @@ const faqs = [
 
 /* ─── Metadata (Server-Side) ─── */
 export async function generateMetadata() {
-  const title = 'Symbiosis International University Dubai | Admission 2026–27'
+  const title = 'Symbiosis International University Dubai | Admission 2027–28'
   const description = 'Apply to Symbiosis International University Dubai for world-class UG & PG programs, industry-oriented curriculum, and global career opportunities. Enquire now!'
   const canonicalUrl = `${BASE_URL}${PAGE_PATH}`
   const ogImage = `${BASE_URL}/images/symbiosis/banner.webp`
@@ -203,7 +203,7 @@ export async function generateMetadata() {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: 'Symbiosis International University Dubai Admissions 2026-27',
+          alt: 'Symbiosis International University Dubai Admissions 2027-28',
         },
       ],
     },
@@ -252,7 +252,7 @@ export default function Page() {
   const webPageSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Symbiosis International University Dubai | Admission 2026–27',
+    name: 'Symbiosis International University Dubai | Admission 2027–28',
     description:
       'Apply to Symbiosis International University Dubai for world-class UG & PG programs, industry-oriented curriculum, and global career opportunities.',
     url: `${BASE_URL}${PAGE_PATH}`,

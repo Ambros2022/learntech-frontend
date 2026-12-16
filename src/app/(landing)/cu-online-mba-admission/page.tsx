@@ -6,17 +6,17 @@ const PAGE_PATH = '/cu-online-mba-admission'
 const CANONICAL = `${BASE_URL}${PAGE_PATH}`
 
 export const metadata = {
-  title: 'CU Online MBA Admission 2026–27 | Chandigarh University',
+  title: 'CU Online MBA Admission 2027–28 | Chandigarh University',
   description:
-    'Apply for Chandigarh University (CU) Online MBA 2026–27. Check eligibility, fees, specializations, rankings, placements & admission process. Enquire Now!',
+    'Apply for Chandigarh University (CU) Online MBA 2027–28. Check eligibility, fees, specializations, rankings, placements & admission process. Enquire Now!',
   keywords: 'CU Online MBA, Chandigarh University Online MBA, MBA Admission 2026, Online MBA India',
   alternates: {
     canonical: CANONICAL,
   },
   openGraph: {
-    title: 'CU Online MBA Admission 2026–27 | Chandigarh University',
+    title: 'CU Online MBA Admission 2027–28 | Chandigarh University',
     description:
-      'Apply for Chandigarh University (CU) Online MBA 2026–27. Check eligibility, fees, specializations, rankings, placements & admission process.',
+      'Apply for Chandigarh University (CU) Online MBA 2027–28. Check eligibility, fees, specializations, rankings, placements & admission process.',
     url: CANONICAL,
     siteName: 'Learntech Edu Solutions',
     locale: 'en_IN',
@@ -26,15 +26,15 @@ export const metadata = {
         url: `${BASE_URL}/images/cumba/herobanner3.webp`,
         width: 1200,
         height: 630,
-        alt: 'CU Online MBA Admission 2026-27 | Chandigarh University',
+        alt: 'CU Online MBA Admission 2027-28 | Chandigarh University',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CU Online MBA Admission 2026–27 | Chandigarh University',
+    title: 'CU Online MBA Admission 2027–28 | Chandigarh University',
     description:
-      'Apply for Chandigarh University Online MBA 2026–27. Eligibility, fees, specializations & admission process.',
+      'Apply for Chandigarh University Online MBA 2027–28. Eligibility, fees, specializations & admission process.',
     images: [`${BASE_URL}/images/cumba/herobanner3.webp`],
   },
   robots: {
@@ -114,9 +114,9 @@ const courseSchema = {
 const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'CU Online MBA Admission 2026–27 | Chandigarh University',
+  name: 'CU Online MBA Admission 2027–28 | Chandigarh University',
   description:
-    'Apply for Chandigarh University (CU) Online MBA 2026–27. Check eligibility, fees, specializations, rankings, placements & admission process.',
+    'Apply for Chandigarh University (CU) Online MBA 2027–28. Check eligibility, fees, specializations, rankings, placements & admission process.',
   url: CANONICAL,
   publisher: {
     '@type': 'EducationalOrganization',

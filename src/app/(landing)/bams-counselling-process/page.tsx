@@ -14,18 +14,18 @@ const PAGE_PATH = '/bams-counselling-process'
 const CANONICAL_URL = `${BASE_URL}${PAGE_PATH}`
 
 export const metadata = {
-  title: 'BAMS Counselling 2026-27 | NEET UG Admission Guidance',
+  title: 'BAMS Counselling 2027-28 | NEET UG Admission Guidance',
   description:
-    'Looking for BAMS counselling? Get expert guidance for NEET UG 2026-27 admissions, AACCC & KEA counselling, top Ayurvedic colleges, and seat allotment support.',
+    'Looking for BAMS counselling? Get expert guidance for NEET UG 2027-28 admissions, AACCC & KEA counselling, top Ayurvedic colleges, and seat allotment support.',
   keywords:
     'BAMS Counselling 2025, NEET UG BAMS, AACCC Counselling, KEA AYUSH Counselling, BAMS Admission, Ayurvedic Medical College Karnataka',
   alternates: {
     canonical: CANONICAL_URL,
   },
   openGraph: {
-    title: 'NEET-UG BAMS Counselling 2026-27 | LearnTech Edu Solutions',
+    title: 'NEET-UG BAMS Counselling 2027-28 | LearnTech Edu Solutions',
     description:
-      'Expert BAMS counselling guidance for NEET-UG 2026-27. AACCC & KEA counselling support for top Ayurvedic colleges in Karnataka.',
+      'Expert BAMS counselling guidance for NEET-UG 2027-28. AACCC & KEA counselling support for top Ayurvedic colleges in Karnataka.',
     type: 'website',
     url: CANONICAL_URL,
     siteName: 'Learntech Edu Solutions',
@@ -35,15 +35,15 @@ export const metadata = {
         url: `${BASE_URL}/images/icons/learntech-logo.png`,
         width: 1200,
         height: 630,
-        alt: 'BAMS Counselling 2026-27 | Learntech Edu Solutions',
+        alt: 'BAMS Counselling 2027-28 | Learntech Edu Solutions',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BAMS Counselling 2026-27 | NEET UG Admission Guidance',
+    title: 'BAMS Counselling 2027-28 | NEET UG Admission Guidance',
     description:
-      'Expert BAMS counselling for NEET-UG 2026-27. AACCC & KEA counselling support, top Ayurvedic colleges, seat allotment guidance.',
+      'Expert BAMS counselling for NEET-UG 2027-28. AACCC & KEA counselling support, top Ayurvedic colleges, seat allotment guidance.',
     images: [`${BASE_URL}/images/icons/learntech-logo.png`],
   },
   robots: {
@@ -164,9 +164,9 @@ const orgSchema = {
 const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'BAMS Counselling 2026-27 | NEET UG Admission Guidance',
+  name: 'BAMS Counselling 2027-28 | NEET UG Admission Guidance',
   description:
-    'Looking for BAMS counselling? Get expert guidance for NEET UG 2026-27 admissions, AACCC & KEA counselling, top Ayurvedic colleges, and seat allotment support.',
+    'Looking for BAMS counselling? Get expert guidance for NEET UG 2027-28 admissions, AACCC & KEA counselling, top Ayurvedic colleges, and seat allotment support.',
   url: CANONICAL_URL,
   publisher: {
     '@type': 'EducationalOrganization',
@@ -178,7 +178,7 @@ const webPageSchema = {
 const programSchema = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOccupationalProgram',
-  name: 'BAMS Counselling & NEET UG Admission Guidance 2026-27',
+  name: 'BAMS Counselling & NEET UG Admission Guidance 2027-28',
   description:
     'Comprehensive counselling support and guidance for NEET UG qualified students seeking BAMS (Bachelor of Ayurvedic Medicine and Surgery) admissions across AACCC and KEA participating colleges.',
   educationalProgramMode: 'Full-time',

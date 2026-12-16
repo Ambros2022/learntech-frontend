@@ -45,7 +45,7 @@ export default function SymEnquiryFormClient({ isModal = false }: Props) {
     const formData = new FormData(form)
     formData.append('current_url', window.location.href)
     formData.append('Source', 'Google Ads')
-    formData.append('SourceCampaign', 'Symbiosis Dubai 2026-27')
+    formData.append('SourceCampaign', 'Symbiosis Dubai 2027-28')
 
     // Rename contact → contact_number for API
     let contact = phone
