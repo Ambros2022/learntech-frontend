@@ -100,6 +100,7 @@
   box-shadow: 0 6px 18px rgba(39, 72, 150, 0.25);
 }
 
+.btnOutlineCounselling span,
 .btnOutlineCounselling h4 {
   margin: 0;
   font-size: inherit;

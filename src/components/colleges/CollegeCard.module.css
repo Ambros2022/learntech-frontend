@@ -83,7 +83,7 @@
 .actions {
   display: flex;
   align-items: stretch;
-  gap: 40px;
+  gap: 12px;
   margin-top: auto;
   padding-top: 16px;
 }

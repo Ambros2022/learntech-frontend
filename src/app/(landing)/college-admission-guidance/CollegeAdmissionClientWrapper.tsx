@@ -49,7 +49,7 @@ async function submitEnquiry(fields: EnquiryFields) {
   fd.append('description', fields.description ?? '')
   fd.append('current_url', window.location.href)
   fd.append('Source', 'Google Ads')
-  fd.append('SourceCampaign', 'BAMS Counselling 2026-27')
+  fd.append('SourceCampaign', 'BAMS Counselling 2027-28')
   return fetch(`${API_URL}/api/website/landingpage/enquiry`, { method: 'POST', body: fd })
 }
 
@@ -227,7 +227,7 @@ export function BamsCtaForm() {
       fd.append('course_in_mind', data.ctaCourse ?? '')
       fd.append('current_url', window.location.href)
       fd.append('Source', 'Google Ads')
-      fd.append('SourceCampaign', 'BAMS Counselling 2026-27')
+      fd.append('SourceCampaign', 'BAMS Counselling 2027-28')
       const res = await fetch(`${API_URL}/api/website/landingpage/enquiry`, { method: 'POST', body: fd })
       if (res.ok) {
         toast.dismiss()
@@ -384,7 +384,7 @@ export function BamsCollegeCarousel({ colleges }: CollegeCarouselProps) {
                   className={styles.cardBadge}
                   style={{ background: c.badgeBg, color: '#fff', borderColor: c.badgeBorder }}
                 >
-                  Admissions Open For AY 2026-27
+                  Admissions Open For AY 2027-28
                 </div>
               </div>
               <div className={styles.cardBody}>

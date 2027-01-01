@@ -7,6 +7,29 @@
   min-width: auto;
 }
 
+.navZIndex {
+  z-index: 1040;
+  padding-right: 1rem;
+}
+
+.logoWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.logoImg {
+  object-fit: contain;
+}
+
+.moreBtn {
+  border: 0;
+  background: transparent;
+}
+
 .hlogo {
   display: inline-block;
   width: 256px;

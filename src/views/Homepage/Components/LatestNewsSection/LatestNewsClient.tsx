@@ -28,11 +28,11 @@ function NewsCard({ item, type }: { item: NewsOrBlogItem; type: 'news' | 'blog' 
           <div className={styles.cardInner}>
             <div className={`card h-100 ${styles.card}`}>
               <div className={`card-body ${styles.cardBody}`}>
-                <h5 className={`card-title ${styles.cardTitle}`}>{item.name}</h5>
+                <h3 className={`card-title ${styles.cardTitle}`}>{item.name}</h3>
                 {item.created_at && (
-                  <h6 className={`card-subtitle ${styles.cardDate}`}>
+                  <p className={`card-subtitle ${styles.cardDate}`}>
                     {formatDate(item.created_at)}
-                  </h6>
+                  </p>
                 )}
                 <div className={`row mb-3 ${styles.cardDescRow}`}>
                   <div className="col-xl-8">

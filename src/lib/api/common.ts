@@ -712,3 +712,15 @@ export const getUpcomingExams = cache(async () => {
     .filter(e => new Date(e.upcoming_date) >= now)
     .sort((a, b) => new Date(a.upcoming_date).getTime() - new Date(b.upcoming_date).getTime())
 })
+
+// ─────────────────────────────────────────────────────────────────────────────
+// EXPLORE SECTION (homepage initial SSR)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const getExploreColleges = cache(async (size = 18) => {
+  const json = await safeFetch<any>(
+    `${API_URL}/api/website/explorecollege/get?orderby=asc&columnname=listing_order&page=1&size=${size}`,
+    { tags: ['explore-colleges', 'colleges'] },
+  )
+  return { data: json?.data ?? [], totalItems: json?.totalItems ?? 0 }
+})

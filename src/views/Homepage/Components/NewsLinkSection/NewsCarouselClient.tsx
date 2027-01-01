@@ -33,7 +33,7 @@ export default function NewsCarouselClient({ items }: { items: NewsItem[] }) {
           {items.map(item => (
             <div key={item.id} className={styles.emblaSlide}>
               <Link href={`/news/${item.id}/${item.slug}`} target="_blank" rel="noopener noreferrer" className={styles.link}>
-                <h6 className="py-2 text-center">{item.name}</h6>
+                <p className="py-2 text-center">{item.name}</p>
               </Link>
             </div>
           ))}

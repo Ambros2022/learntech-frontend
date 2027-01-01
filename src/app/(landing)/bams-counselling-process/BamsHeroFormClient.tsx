@@ -32,7 +32,7 @@ export default function BamsHeroFormClient() {
 
     const formData = new FormData(form)
     formData.append('current_url', window.location.href)
-    formData.append('SourceCampaign', 'BAMS Counselling 2026-27')
+    formData.append('SourceCampaign', 'BAMS Counselling 2027-28')
 
     // Rename 'contact' to 'contact_number' for API
     const contact = formData.get('contact') as string
@@ -67,7 +67,7 @@ export default function BamsHeroFormClient() {
 
   return (
     <div className={styles.leadCard}>
-      <h3>Fill Out the Form to Get Assistance in Securing Your BAMS Seat for A.Y. 2026-27</h3>
+      <h3>Fill Out the Form to Get Assistance in Securing Your BAMS Seat for A.Y. 2027-28</h3>
 
       <form ref={formRef} onSubmit={handleSubmit}>
         <div className={styles.field}>

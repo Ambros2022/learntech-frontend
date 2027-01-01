@@ -7,9 +7,7 @@ import LatestNewsSection from './Components/LatestNewsSection'
 import JsonLd from 'src/app/components/JsonLd'
 import AnimateOnScroll from 'src/app/components/AnimateOnScroll'
 import ExpertSection from './Components/ExpertSection'
-import {
-  LazyExploreSection,
-} from 'src/app/components/ClientWrappers'
+import ExploreSection, { type ExploreItem } from './Components/ExploreSection'
 import type { CollegeItem } from 'src/components/colleges/CollegeCarouselClient'
 import type { NewsOrBlogItem } from './Components/LatestNewsSection'
 import type { Stream } from 'src/@core/components/popup/ExpertEnquiryForm'
@@ -118,9 +116,17 @@ interface HomepageProps {
   studyAbroad: StudyAbroadData
   latestNews: LatestNewsData
   expertStreams: Stream[]
+  initialExplore?: { data: ExploreItem[]; totalItems: number }
 }
 
-export default function Homepage({ banners, news, studyAbroad, latestNews, expertStreams }: HomepageProps) {
+export default function Homepage({
+  banners,
+  news,
+  studyAbroad,
+  latestNews,
+  expertStreams,
+  initialExplore,
+}: HomepageProps) {
   return (
     <>
 
@@ -142,13 +148,16 @@ export default function Homepage({ banners, news, studyAbroad, latestNews, exper
       </AnimateOnScroll>
 
       <AnimateOnScroll variant='fade-up' delay={0.05}>
-        {/* H1 is server-rendered for SEO; interactive tabs/cards are client-lazy */}
+        {/* H2 + initial tab items are server-rendered for SEO; switching tabs / View More fetch client-side */}
         <section className='exploreCon'>
           <div className='container py-4 py-md-5'>
-            <h1 className='fw-bold text-blue text-center mb-4 h2sizeadded'>
-              Discover Colleges, Courses and Exams that Matches with Your Aspirations
-            </h1>
-            <LazyExploreSection />
+            <h2 className='fw-bold text-blue text-center mb-4 h2sizeadded'>
+              Discover Colleges, Courses and Exams that Match with Your Aspirations
+            </h2>
+            <ExploreSection
+              initialData={initialExplore?.data}
+              initialTotalItems={initialExplore?.totalItems}
+            />
           </div>
         </section>
       </AnimateOnScroll>

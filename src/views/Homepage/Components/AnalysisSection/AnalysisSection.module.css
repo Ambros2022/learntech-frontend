@@ -2,13 +2,29 @@
   background-color: rgba(39, 72, 150, 0.04) !important;
 }
 
+.statNumber,
 .analysisSection h4 {
   color: #254692;
+  font-size: calc(1.275rem + 0.3vw);
+  line-height: 1.2;
 }
 
+.statLabel,
 .analysisSection h6 {
   color: black;
   font-weight: bold;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.iconWrap {
+  width: 70px;
+  height: 70px;
+  position: relative;
+}
+
+.iconImg {
+  object-fit: contain;
 }
 
 .analysisSection img {
@@ -17,6 +33,7 @@
 }
 
 @media (min-width: 768px) and (max-width: 991px) {
+  .statLabel,
   .analysisSection h6 {
     font-size: 0.8rem;
   }

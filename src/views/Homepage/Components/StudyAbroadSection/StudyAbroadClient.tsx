@@ -61,7 +61,7 @@ export default function StudyAbroadClient({ countries, initialColleges, initialC
 
   return (
     <>
-      <div className={`${styles.navContainer} position-relative py-4 px-md-5 rounded`} style={{ zIndex: 2 }}>
+      <div className={`${styles.navContainer} position-relative py-4 px-md-5 rounded`}>
         <EmblaCarousel
           variant="tabs"
           showDots={false}
@@ -72,13 +72,13 @@ export default function StudyAbroadClient({ countries, initialColleges, initialC
           autoplay={false}
           loop={false}
           leftArrowIcon={
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={styles.arrowSvg}>
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
           }
           rightArrowIcon={
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={styles.arrowSvg}>
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
@@ -86,16 +86,15 @@ export default function StudyAbroadClient({ countries, initialColleges, initialC
           arrowClassName={styles.countryArrow}
         >
           {countries.map(country => (
-            <a
+            <button
               key={country.id}
-              role="button"
+              type="button"
               aria-pressed={activeCountry === country.id}
               onClick={() => selectCountry(country.id)}
-              style={{ cursor: 'pointer' }}
               className={`${activeCountry === country.id ? styles.activeCountry : ''} ${styles.navLink} text-truncate text-center`}
             >
               {country.name}
-            </a>
+            </button>
           ))}
         </EmblaCarousel>
       </div>
@@ -107,7 +106,9 @@ export default function StudyAbroadClient({ countries, initialColleges, initialC
           <>
             <CollegeCarouselClient colleges={colleges} />
             <div className="d-flex justify-content-center py-4">
-              <Link href="/study-in-usa" className="btn viewMoreClgBtn">Load More</Link>
+              <Link href="/study-in-usa" className="btn viewMoreClgBtn">
+                Explore study in {countries.find(c => c.id === activeCountry)?.name || 'USA'}
+              </Link>
             </div>
           </>
         ) : (

@@ -24,13 +24,13 @@ export default function FooterActions() {
       <div className='row container-fluid'>
         {/* Floating phone CTA */}
         <div className='text-md-start'>
-          <a href='tel:18001208696' className={styles.phoneIcon} aria-label='Call us'>
+          <a href='tel:18001208696' className={styles.phoneIcon} aria-label='Call Learntech'>
             <Image src='/images/icons/Phone-blue.svg' width={35} height={35} alt='' aria-hidden='true' className='red-filter' />
           </a>
         </div>
 
         {/* Brochure download */}
-        <div className='text-center pb-3'>
+        <div className='text-center pt-4 pb-3 mt-2'>
           <LazyGlobalEnquiryForm pagename='Brochure' title='Get Brochure' />
         </div>
 

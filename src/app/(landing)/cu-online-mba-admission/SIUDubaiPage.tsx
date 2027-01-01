@@ -187,7 +187,7 @@ const SIUDubaiPage = () => {
       formData.append('current_url', window.location.href)
       formData.append('description', values.description)
       formData.append('Source', 'Google Ads')
-      formData.append('SourceCampaign', 'CU Online MBA 2026-27')
+      formData.append('SourceCampaign', 'CU Online MBA 2027-28')
 
       const API_URL = process.env.NEXT_PUBLIC_API_URI || ''
       const response = await fetch(`${API_URL}/api/website/landingpage/enquiry`, {

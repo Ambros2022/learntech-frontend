@@ -14,6 +14,19 @@
   height: 40px;
 }
 
+.logoImg {
+  object-fit: contain;
+}
+
+.tabBtn {
+  cursor: pointer;
+}
+
+.cardTitle {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
 @media (max-width: 768px) {
   .logoContainer {
     width: 105px;

@@ -76,7 +76,6 @@ export default function BoardsSec({ boards }: Props) {
                               height={100}
                               loading='lazy'
                               className="img-fluid p-2 bg-white rounded"
-                              unoptimized
                             />
                           </div>
                         </div>
