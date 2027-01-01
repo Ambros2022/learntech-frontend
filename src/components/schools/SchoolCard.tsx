@@ -25,7 +25,6 @@ export default function SchoolCard({ school }: { school: SchoolItem }) {
           fill
           className={styles.image}
           sizes="(max-width: 576px) 100vw, (max-width: 991px) 50vw, 25vw"
-          unoptimized
         />
       </div>
 
@@ -38,8 +37,12 @@ export default function SchoolCard({ school }: { school: SchoolItem }) {
 
         <div className={styles.actions}>
           <GlobalEnquiryForm className={styles.applyBtn} collegeName={school.name} />
-          <Link href={`/school/${school.id}/${school.slug}`} className={styles.viewBtn}>
-            View More
+          <Link
+            href={`/school/${school.id}/${school.slug}`}
+            className={styles.viewBtn}
+            aria-label={`View ${school.name} details`}
+          >
+            View Details<span className="visually-hidden"> for {school.name}</span>
           </Link>
         </div>
       </div>

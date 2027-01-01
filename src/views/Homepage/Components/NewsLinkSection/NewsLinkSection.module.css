@@ -30,16 +30,19 @@
   text-decoration: none;
 }
 
+.link p,
 .link h6 {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   margin: 0;
   font-size: 16px;
+  font-weight: 500;
   color: #fff;
   transition: color 0.2s ease-in-out;
 }
 
+.link:hover p,
 .link:hover h6 {
   color: rgb(230, 230, 230);
 }

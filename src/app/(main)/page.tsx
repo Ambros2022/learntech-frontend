@@ -7,7 +7,11 @@ import {
   getLatestNewsList,
   getNewsSectionBanner,
   getStreams,
+  getExploreColleges,
 } from 'src/lib/api/common'
+
+// Fallback ISR alongside tag-based on-demand revalidation via /api/revalidate
+export const revalidate = 3600
 
 const BASE_URL = process.env.NEXT_PUBLIC_WEB_URL || 'https://learntechww.com'
 
@@ -45,7 +49,7 @@ export const metadata = {
 }
 
 export default async function Page() {
-  const [banners, news, abroadCountries, latestNewsItems, newsBanner, rawStreams] =
+  const [banners, news, abroadCountries, latestNewsItems, newsBanner, rawStreams, exploreColleges] =
     await Promise.all([
       getHeroBanners(),
       getNewsList({ size: 10, columnname: 'created_at' }),
@@ -53,6 +57,7 @@ export default async function Page() {
       getLatestNewsList(8),
       getNewsSectionBanner(),
       getStreams({ size: 50 }),
+      getExploreColleges(18),
     ])
 
   const expertStreams = (rawStreams ?? []).map((s: any) => ({ id: s.id as number, name: s.name as string }))
@@ -69,6 +74,7 @@ export default async function Page() {
       studyAbroad={{ countries: abroadCountries, colleges: abroadColleges, countryId: abroadCountryId }}
       latestNews={{ news: latestNewsItems, banner: newsBanner }}
       expertStreams={expertStreams}
+      initialExplore={exploreColleges}
     />
   )
 }

@@ -25,7 +25,6 @@ export default function CollegeCard({ college, linkPrefix = 'college' }: { colle
           fill
           className={styles.image}
           sizes="(max-width: 576px) 100vw, (max-width: 991px) 50vw, 25vw"
-          unoptimized
         />
       </div>
 
@@ -38,8 +37,12 @@ export default function CollegeCard({ college, linkPrefix = 'college' }: { colle
 
         <div className={styles.actions}>
           <GlobalEnquiryForm className={styles.applyBtn} collegeName={college.name} />
-          <Link href={`/${linkPrefix}/${college.id}/${college.slug}`} className={styles.viewBtn}>
-            View More
+          <Link
+            href={`/${linkPrefix}/${college.id}/${college.slug}`}
+            className={styles.viewBtn}
+            aria-label={`View ${college.name} details`}
+          >
+            View Details<span className="visually-hidden"> for {college.name}</span>
           </Link>
         </div>
       </div>

@@ -32,22 +32,22 @@ export default function AnalysisSection() {
             <div key={label} className="col-md-4 mb-5">
               <div className="row">
                 <div className="col-md-3 col-4 text-end d-flex justify-content-end">
-                  <div style={{ width: 70, height: 70, position: 'relative' }}>
+                  <div className={styles.iconWrap}>
                     <Image
                       src={icon}
                       alt={alt}
                       fill
                       sizes="70px"
-                      style={{ objectFit: 'contain' }}
+                      className={styles.iconImg}
                       loading="lazy"
                     />
                   </div>
                 </div>
                 <div className="col-md-9 col-8 text-start mt-2 mt-md-0">
-                  <h4 className="fw-bold">
+                  <p className={`fw-bold mb-1 ${styles.statNumber}`}>
                     <LazyAnimatedCounter target={target} />
-                  </h4>
-                  <h6>{label}</h6>
+                  </p>
+                  <p className={styles.statLabel}>{label}</p>
                 </div>
               </div>
             </div>

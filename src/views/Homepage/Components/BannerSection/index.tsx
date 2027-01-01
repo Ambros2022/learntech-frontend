@@ -34,22 +34,22 @@ export default function BannerSection({ banners }: { banners?: Banner[] }) {
         <div className="row align-items-center g-4 g-lg-5">
           {/* Left: Heading, Subtitle & CTA */}
           <div className={`col-lg-6 ${styles.leftCol}`}>
-            <h3 className={styles.heroHeading}>
+            <h1 className={styles.heroHeading}>
               Confused which <span className={styles.accent}>College</span> is right for you?{' '}
               We&apos;ll help you <span className={styles.accent}>Decide.</span>
-            </h3>
+            </h1>
 
-            <h4 className={styles.heroSubtext}>
+            <p className={styles.heroSubtext}>
               Personal counselling on admissions, courses and study abroad, from a team that has
               guided students into 500+ colleges across India.
-            </h4>
+            </p>
 
             <GlobalPopupEnquiry
               className={styles.btnOutlineCounselling}
               buttonText={
-                <h4>
-                  Find Your College Now <i className="bi bi-arrow-right" />
-                </h4>
+                <span>
+                  Find Your College Now <i className="bi bi-arrow-right" aria-hidden="true" />
+                </span>
               }
             />
           </div>

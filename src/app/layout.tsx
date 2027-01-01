@@ -72,9 +72,12 @@ export const metadata = {
     other: { 'facebook-domain-verification': ['4gc08bbhb4sf78dx8kyhfq8lwi96kh'] },
   },
   icons: {
-    icon: '/images/fav-icon.webp',
-    shortcut: '/images/fav-icon.webp',
-    apple: [{ url: '/images/Learntech160.webp', sizes: '180x180' }],
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
     siteName: 'Learntech Edu Solutions',
@@ -106,9 +109,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://newapi.learntechww.com" />
         <link rel="dns-prefetch" href="https://newapi.learntechww.com" />
 
-        {/* LCP hint — must match the exact src used in Header/index.tsx */}
-        <link rel="preload" as="image" href="/images/Learntech160.webp" />
-
         {/* Structured data */}
         <JsonLd id="schema-org" schema={organizationSchema} />
         <JsonLd id="schema-website" schema={websiteSchema} />
@@ -128,20 +128,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <ClientProviders>{children}</ClientProviders>
 
-        {/* Analytics — production only (prevents Meta Pixel / GTM noise in dev) */}
+        {/* Analytics — production only, deferred to avoid blocking main thread */}
         {isProd && (
           <>
             <Script
               id="gtm"
-              strategy="afterInteractive"
+              strategy="lazyOnload"
               dangerouslySetInnerHTML={{ __html: GTM_SNIPPET }}
             />
             <Script
               id="gtag-src"
               src="https://www.googletagmanager.com/gtag/js?id=AW-990332405"
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="gtag-init" strategy="afterInteractive">
+            <Script id="gtag-init" strategy="lazyOnload">
               {GTAG_INIT}
             </Script>
           </>

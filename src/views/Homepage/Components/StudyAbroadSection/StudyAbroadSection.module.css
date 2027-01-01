@@ -1,5 +1,9 @@
 .navContainer {
-  /* container styles */
+  z-index: 2;
+}
+
+.arrowSvg {
+  display: block;
 }
 
 .navLink {
@@ -16,6 +20,7 @@
   display: flex;
   align-self: center;
   justify-content: center;
+  cursor: pointer;
   transition: all 0.2s ease;
 }
 

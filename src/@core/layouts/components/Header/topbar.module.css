@@ -21,3 +21,11 @@
 .mailHover a:hover {
   color: blue !important;
 }
+
+.autoHeight {
+  height: auto;
+}
+
+.contactLink {
+  color: #274896;
+}

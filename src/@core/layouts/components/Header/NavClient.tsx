@@ -116,18 +116,16 @@ export default function NavClient({ states = [], courses = [], exams = [], count
 
   return (
     <>
-      <nav ref={navRef} className='navbar navbar-expand-lg bg-white' style={{ zIndex: 100 }}>
+      <nav ref={navRef} className={`navbar navbar-expand-lg bg-white ${styles.navZIndex}`}>
 
         <Link className={`navbar-brand ${styles.hlogo}`} href='/'>
-          <div className='ps-md-5 ps-0' style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
+          <div className={`ps-md-5 ps-0 ${styles.logoWrap}`}>
             <Image
               src='/images/Learntech160.webp'
-              alt='learntech-logo'
-              priority
-              fetchPriority='high'
+              alt='Learntech Edu Solutions home'
               width={160}
               height={40}
-              style={{ objectFit: 'contain' }}
+              className={styles.logoImg}
             />
           </div>
         </Link>
@@ -237,7 +235,7 @@ export default function NavClient({ states = [], courses = [], exams = [], count
 
               {/* More (desktop) */}
               <li className='nav-item dropdown d-lg-inline-block d-none'>
-                <Link className='nav-link dropdown-toggle' href='/' role='button' aria-expanded={false} onClick={() => setMobileOpen(false)}>More</Link>
+                <button type='button' className={`nav-link dropdown-toggle ${styles.moreBtn}`} aria-expanded={false}>More</button>
                 <ul className='dropdown-menu another-item'>
                   {MORE_LINKS.map(([href, label]) => (
                     <li key={href} className='nav-items-select'>

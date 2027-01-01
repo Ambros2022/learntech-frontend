@@ -24,7 +24,6 @@ const QUICK_LINKS = [
 ] as const
 
 const LEGAL_LINKS = [
-  ['/',                      'Feed'],
   ['/disclaimer',            'Disclaimer'],
   ['/privacy-policy',        'Privacy Policy'],
   ['/terms-and-conditions',  'Terms & Conditions'],
@@ -52,12 +51,11 @@ export default function Footer() {
             <div className='col-xl-3 col-lg-4 col-md-4 col-8'>
               <Link href='/'>
                 <Image
-                  className={styles.footerLogo}
+                  className={`${styles.footerLogo} ${styles.autoHeight}`}
                   src='/images/Learntech325.webp'
                   width={325}
                   height={100}
-                  alt='Learntech Edu Solutions'
-                  style={{ height: 'auto' }}
+                  alt='Learntech Edu Solutions home'
                 />
               </Link>
             </div>
@@ -82,10 +80,10 @@ export default function Footer() {
                   </a>
                 </div>
                 <div className='mb-3'>
-                  <a href='mailto:info@learntechww.com' className='d-inline-block'>
+                  <Link href='/contact-us' className='d-inline-block'>
                     <i className='bi bi-envelope-fill fs-5 me-2' aria-hidden='true' />
-                    info@learntechww.com
-                  </a>
+                    Send us an enquiry
+                  </Link>
                 </div>
                 <div className='mb-3 address'>
                   <a
@@ -104,7 +102,7 @@ export default function Footer() {
 
             {/* Info */}
             <div className='text-white pb-3 pb-md-0'>
-              <h5 className='fw-bold mb-3'>Info</h5>
+              <h2 className='h5 fw-bold mb-3'>Info</h2>
               <ul className='list-unstyled'>
                 {INFO_LINKS.map(([href, label]) => (
                   <li key={href} className='mb-2'>
@@ -119,7 +117,7 @@ export default function Footer() {
 
             {/* Quick Links */}
             <div className='text-white pb-3 pb-md-0'>
-              <h5 className='fw-bold mb-3'>Quick Links</h5>
+              <h2 className='h5 fw-bold mb-3'>Quick Links</h2>
               <ul className='list-unstyled'>
                 {QUICK_LINKS.map(([href, label]) => (
                   <li key={href} className='mb-2'>
@@ -134,7 +132,7 @@ export default function Footer() {
 
             {/* Legal */}
             <div className='text-white pb-3 pb-md-0'>
-              <h5 className='fw-bold mb-3'>Legal</h5>
+              <h2 className='h5 fw-bold mb-3'>Legal</h2>
               <ul className='list-unstyled'>
                 {LEGAL_LINKS.map(([href, label]) => (
                   <li key={href} className='mb-2'>
@@ -149,21 +147,14 @@ export default function Footer() {
 
             {/* App download */}
             <div className='text-white'>
-              <h5 className='fw-bold mb-3'>Download Our App</h5>
+              <h2 className='h5 fw-bold mb-3'>Download Our App</h2>
               <div className='d-flex px-2 px-md-0 flex-row flex-md-column justify-content-around'>
                 <a
                   href='https://play.google.com/store/apps/details?id=com.ilearntech.app'
                   target='_blank'
                   rel='noopener noreferrer'
                 >
-                  <Image className={`mb-1 mb-md-3 ${styles.boxShadow}`} width={150} height={50} alt='App Store' src='/images/icons/app-store.webp' />
-                </a>
-                <a
-                  href='https://play.google.com/store/apps/details?id=com.ilearntech.app'
-                  target='_blank'
-                  rel='noopener noreferrer'
-                >
-                  <Image className={styles.boxShadow} width={150} height={50} alt='Google Play' src='/images/icons/google-play.webp' />
+                  <Image className={styles.boxShadow} width={150} height={50} alt='Download Learntech app on Google Play' src='/images/icons/google-play.webp' />
                 </a>
               </div>
             </div>
@@ -186,7 +177,7 @@ export default function Footer() {
               <p className='d-inline-block'>Follow us on</p>
               {SOCIAL_LINKS.map(({ href, src, label }) => (
                 <a key={href} href={href} target='_blank' rel='noopener noreferrer' aria-label={label}>
-                  <Image width={27} height={27} style={{ height: 'auto' }} className='icon-white mx-1' src={src} alt={label} />
+                  <Image width={27} height={27} className={`icon-white mx-1 ${styles.autoHeight}`} src={src} alt={label} />
                 </a>
               ))}
             </div>

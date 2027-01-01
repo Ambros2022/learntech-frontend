@@ -39,7 +39,7 @@ const CardComponent: React.FC<Props> = ({ title, imageSrc, count, activeTab, ite
                   alt={`${title} logo`}
                   fill
                   sizes="(max-width: 768px) 105px, 90px"
-                  style={{ objectFit: 'contain' }}
+                  className={styles.logoImg}
                   loading="lazy"
                 />
               </div>
@@ -47,16 +47,19 @@ const CardComponent: React.FC<Props> = ({ title, imageSrc, count, activeTab, ite
             <div className="col-md-12 col-6 col-sm-7 text-md-center text-start">
               <div className="card-body">
                 {count !== undefined && (
-                  <p className="card-text m-0 text-black">{count} {activeTab}</p>
+                  <p className="card-text m-0 text-black">
+                    {count} {count === 1 ? activeTab.replace(/s$/, '') : activeTab}
+                  </p>
                 )}
-                <h6 className="card-title text-truncate text-blue">{title}</h6>
+                <h3 className={`card-title text-truncate text-blue ${styles.cardTitle}`}>{title}</h3>
               </div>
             </div>
             <div className="col-2 cardArrow">
               <span>
                 <Image
                   src="/images/icons/right arrow.svg"
-                  alt="right arrow"
+                  alt=""
+                  aria-hidden="true"
                   width={27}
                   height={27}
                   loading="lazy"
